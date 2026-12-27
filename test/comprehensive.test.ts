@@ -693,3 +693,18 @@ test(`upperCase(query) - strip`, () =>
 test(`capitalCase(query) - strip`, () =>
   expect(capitalCase(`$orderBy=name&skip=3&sort=true&name=James-P&email=sullivan@monsters.inc`, { keepSpecialCharacters: false })) // prettier-ignore
           .toEqual('Order By Name Skip 3 Sort True Name James P Email Sullivan Monsters Inc'                                    )) // prettier-ignore
+
+test('keeps German sharp s inside a word', () => {
+  expect(snakeCase('straße')).toEqual('straße')
+  expect(kebabCase('großeStraße')).toEqual('große-straße')
+  expect(camelCase('straße')).toEqual('straße')
+  expect(capitalCase('straße')).toEqual('Straße')
+  expect(spaceCase('straße')).toEqual('straße')
+  expect(spaceCase('GROßEBrücke')).toEqual('GROßE Brücke')
+})
+
+test('recognizes Cyrillic ё and Ё at word boundaries', () => {
+  expect(capitalCase('Ёлка')).toEqual('Ёлка')
+  expect(capitalCase('ёлкаИгрушка')).toEqual('Ёлка Игрушка')
+  expect(spaceCase('ещёРаз')).toEqual('ещё Раз')
+})

@@ -1,11 +1,12 @@
 // Latin-1 Supplement
 // upper case ranges
-// [À-ÖØ-ß]
+// [À-ÖØ-Þ]
 // lower case ranges
-// [à-öø-ÿ]
+// [ß-öø-ÿ]
 
+// Also allow ß within runs of capitals (e.g. GROßE) in the final alternative.
 export const magicSplit =
-  /^[a-zà-öø-ÿа-я]+|[A-ZÀ-ÖØ-ßА-Я][a-zà-öø-ÿа-я]+|[a-zà-öø-ÿа-я]+|[0-9]+|[A-ZÀ-ÖØ-ßА-Я]+(?![a-zà-öø-ÿа-я])/g
+  /^[a-zß-öø-ÿа-яё]+|[A-ZÀ-ÖØ-ÞА-ЯЁ][a-zß-öø-ÿа-яё]+|[a-zß-öø-ÿа-яё]+|[0-9]+|[A-ZÀ-ÖØ-ÞА-ЯЁß]+(?![a-zß-öø-ÿа-яё])/g
 export const spaceSplit = /\S+/g
 
 /**

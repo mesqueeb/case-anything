@@ -74,3 +74,18 @@ test(`splitAndPrefix(sentence, { keepSpecialCharacters: true })`, () => {
     }),
   ).toEqual(['$mesqueeb.mesqueeb', 'mesqueeb.mesqueeb.BluesJazz@github.com'])
 })
+
+test('keeps brackets inside a word without keeping other punctuation', () => {
+  expect(splitAndPrefix('folder [draft!] notes', { keep: ['[', ']'], prefix: '-' })).toEqual([
+    'folder',
+    '-[draft]',
+    '-notes',
+  ])
+})
+
+test('keeps a literal backslash between words', () => {
+  expect(splitAndPrefix('reports\\draft', { keep: ['\\'], prefix: '-' })).toEqual([
+    'reports',
+    '\\draft',
+  ])
+})

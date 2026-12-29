@@ -41,6 +41,8 @@ export function splitAndPrefix(string, options) {
     const hasSpaces = normalString.includes(' ');
     const split = hasSpaces ? spaceSplit : magicSplit;
     const partsAndIndexes = getPartsAndIndexes(normalString, split);
+    // Keep characters are literals, including punctuation used by regex character classes.
+    const escapedKeep = (keep || []).join('').replace(/[\\[\]^-]/g, '\\$&');
     return partsAndIndexes.parts
         .map((_part, i) => {
         let foundPrefix = partsAndIndexes.prefixes[i] || '';
@@ -49,7 +51,7 @@ export function splitAndPrefix(string, options) {
             if (keep) {
                 part = part
                     .normalize('NFD')
-                    .replace(new RegExp(`[^a-zA-ZØßø0-9${keep.join('')}]`, 'g'), '');
+                    .replace(new RegExp(`[^a-zA-ZØßø0-9${escapedKeep}]`, 'g'), '');
             }
             if (!keep) {
                 part = part.normalize('NFD').replace(/[^a-zA-ZØßø0-9]/g, '');
@@ -57,7 +59,7 @@ export function splitAndPrefix(string, options) {
             }
         }
         if (keep && foundPrefix) {
-            foundPrefix = foundPrefix.replace(new RegExp(`[^${keep.join('')}]`, 'g'), '');
+            foundPrefix = foundPrefix.replace(new RegExp(`[^${escapedKeep}]`, 'g'), '');
         }
         // the first word doesn't need a prefix, so only return the found prefix
         if (i === 0) {
